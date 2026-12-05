@@ -22,6 +22,7 @@
 <div class="game" data-name="پازل" onclick="start('memory')"><div class="art" style="--a:#ff9ac4;--b:#b7448c"><span class="emoji">🧩</span></div><h3>پازل تصویری</h3><small>ذهن خودت رو به چالش بکش</small></div>
 </div><div class="foot">ابرماشین | بازی کن، امتیاز بگیر، لذت ببر ✨</div></main>
 <div id="play"><div id="playbox"><div id="playtop"><button onclick="home()">⌂ برگشت به بازی‌ها</button><b id="gamename">بازی</b><b id="score">۰</b></div><canvas id="c" width="360" height="480"></canvas><div id="view3d"></div><div id="hint"></div><div id="pads"><button id="left">◀</button><button id="right">▶</button></div><button id="again" onclick="start(current)">شروع دوباره</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');let current='',timer=null,score=0,s={};
 function filterGames(q){document.querySelectorAll('.game').forEach(g=>g.style.display=g.dataset.name.includes(q.trim())?'block':'none')}
