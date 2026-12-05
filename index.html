@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#08cbbd"><title>ابرماشین | دنیای بازی‌ها</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e8fffb;color:#10243a;font-family:Tahoma,Arial}header{position:sticky;top:0;z-index:5;background:#fff;margin:12px auto;width:calc(100% - 24px);max-width:1100px;border-radius:22px;box-shadow:0 6px 25px #0a827733;padding:12px 18px;display:flex;align-items:center;justify-content:space-between} .logo{font-size:27px;font-weight:1000;color:#063b61}.logo span{color:#00bda9}.search{border:0;background:#eff8f8;border-radius:12px;padding:12px;width:42%;font:15px Tahoma;outline:none}.avatar{font-size:25px}.hero{max-width:1100px;margin:18px auto 10px;padding:0 14px}.hero h1{font-size:26px;margin:12px 0 4px;color:#073a5c}.hero p{margin:0;color:#47727c}.wrap{max-width:1100px;margin:auto;padding:10px 14px 35px}.section-title{font-size:21px;margin:20px 2px 12px;color:#073a5c}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.game{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 5px 16px #0b817522;cursor:pointer;min-width:0;transition:.15s}.game:active{transform:scale(.97)}.art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}.art:before,.art:after{content:'';position:absolute;border-radius:50%;background:#ffffff22}.art:before{width:180px;height:180px;right:-50px;top:-65px}.art:after{width:130px;height:130px;left:-30px;bottom:-60px}.art .emoji{font-size:76px;filter:drop-shadow(0 8px 5px #0004);z-index:1}.game h3{margin:0;padding:11px 12px 4px;font-size:15px}.game small{display:block;color:#65818a;padding:0 12px 12px;font-size:11px}.wide{grid-column:span 2}.wide .art{height:210px}.wide .emoji{font-size:112px}.tag{position:absolute;top:9px;right:9px;background:#fff;color:#06445b;border-radius:9px;padding:5px 8px;font-size:10px;font-weight:bold;z-index:2}.foot{text-align:center;color:#719099;font-size:12px;padding:20px}
-#play{display:none;position:fixed;inset:0;background:#071827f5;z-index:10;color:white;padding:12px;overflow:auto}#playbox{max-width:600px;margin:12px auto;text-align:center}#playtop{display:flex;justify-content:space-between;align-items:center;gap:8px}button{border:0;border-radius:12px;padding:11px 15px;background:#ffd43b;color:#15243a;font:bold 14px Tahoma}canvas{display:block;width:100%;max-width:480px;height:auto;margin:15px auto;border:2px solid #ffffff55;border-radius:16px;background:#10263b;touch-action:none}#hint{min-height:28px;color:#c5dbe5;font-size:13px}#pads{display:flex;justify-content:center;gap:20px}#pads button{font-size:22px;width:78px}#again{display:none;margin:10px}
+#play{display:none;position:fixed;inset:0;background:#071827f5;z-index:10;color:white;padding:12px;overflow:auto}#playbox{max-width:600px;margin:12px auto;text-align:center}#playtop{display:flex;justify-content:space-between;align-items:center;gap:8px}button{border:0;border-radius:12px;padding:11px 15px;background:#ffd43b;color:#15243a;font:bold 14px Tahoma}canvas{display:block;width:100%;max-width:480px;height:auto;margin:15px auto;border:2px solid #ffffff55;border-radius:16px;background:#10263b;touch-action:none}#view3d{display:none;width:100%;max-width:480px;height:480px;margin:15px auto;border:2px solid #ffffff55;border-radius:16px;overflow:hidden;touch-action:none}#view3d canvas{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0}#hint{min-height:28px;color:#c5dbe5;font-size:13px}#pads{display:flex;justify-content:center;gap:20px}#pads button{font-size:22px;width:78px}#again{display:none;margin:10px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:128px}.wide .art{height:155px}.wide .emoji{font-size:90px}.game h3{font-size:13px}.search{width:38%}.hero h1{font-size:22px}}
 </style></head><body>
 <header><div class="logo">ابر<span>ماشین</span> 🎮</div><input id="search" class="search" placeholder="🔍 جستجوی بازی..." oninput="filterGames(this.value)"><div class="avatar">👤</div></header>
@@ -21,20 +21,64 @@
 <div class="game" data-name="فضایی سفینه" onclick="start('space')"><div class="art" style="--a:#483a91;--b:#10152e"><span class="emoji">🚀</span></div><h3>ماجراجویی فضایی</h3><small>ستاره‌ها رو جمع کن</small></div>
 <div class="game" data-name="پازل" onclick="start('memory')"><div class="art" style="--a:#ff9ac4;--b:#b7448c"><span class="emoji">🧩</span></div><h3>پازل تصویری</h3><small>ذهن خودت رو به چالش بکش</small></div>
 </div><div class="foot">ابرماشین | بازی کن، امتیاز بگیر، لذت ببر ✨</div></main>
-<div id="play"><div id="playbox"><div id="playtop"><button onclick="home()">⌂ برگشت به بازی‌ها</button><b id="gamename">بازی</b><b id="score">۰</b></div><canvas id="c" width="360" height="480"></canvas><div id="hint"></div><div id="pads"><button id="left">◀</button><button id="right">▶</button></div><button id="again" onclick="start(current)">شروع دوباره</button></div></div>
+<div id="play"><div id="playbox"><div id="playtop"><button onclick="home()">⌂ برگشت به بازی‌ها</button><b id="gamename">بازی</b><b id="score">۰</b></div><canvas id="c" width="360" height="480"></canvas><div id="view3d"></div><div id="hint"></div><div id="pads"><button id="left">◀</button><button id="right">▶</button></div><button id="again" onclick="start(current)">شروع دوباره</button></div></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');let current='',timer=null,score=0,s={};
 function filterGames(q){document.querySelectorAll('.game').forEach(g=>g.style.display=g.dataset.name.includes(q.trim())?'block':'none')}
-function home(){clearInterval(timer);document.getElementById('play').style.display='none'}
-function start(g){clearInterval(timer);current=g;score=0;s={};document.getElementById('play').style.display='block';document.getElementById('gamename').textContent=({race:'🏎️ مسابقه ماشین‌ها',snake:'🐍 مار و غذا',pong:'🏓 توپ و راکت',memory:'🧠 حافظه',ball:'⚽ توپ‌بازی',fly:'🐤 پرواز کوچولو',space:'🚀 سفر فضایی',bike:'🏍️ موتورسواری'})[g]||'بازی';document.getElementById('score').textContent='امتیاز: ۰';document.getElementById('again').style.display='none';document.getElementById('hint').textContent='';
+function stop3d(){if(s.raf)cancelAnimationFrame(s.raf);if(s.renderer){s.renderer.dispose();s.renderer=null}document.getElementById('view3d').innerHTML='';document.getElementById('view3d').style.display='none';c.style.display='block'}function home(){clearInterval(timer);stop3d();document.getElementById('play').style.display='none'}
+function start(g){clearInterval(timer);stop3d();current=g;score=0;s={};document.getElementById('play').style.display='block';document.getElementById('gamename').textContent=({race:'🏎️ مسابقه ماشین‌ها',snake:'🐍 مار و غذا',pong:'🏓 توپ و راکت',memory:'🧠 حافظه',ball:'⚽ توپ‌بازی',fly:'🐤 پرواز کوچولو',space:'🚀 سفر فضایی',bike:'🏍️ موتورسواری'})[g]||'بازی';document.getElementById('score').textContent='امتیاز: ۰';document.getElementById('again').style.display='none';document.getElementById('hint').textContent='';
 if(g==='race')race(false);else if(g==='bike')race(true);else if(g==='snake')snake();else if(g==='pong')pong();else if(g==='memory')memory();else if(g==='ball')ball();else if(g==='fly'||g==='space')fly()}
 function add(n=1){score+=n;document.getElementById('score').textContent='امتیاز: '+score}
-function end(t){clearInterval(timer);document.getElementById('hint').textContent=t+' برای تلاش دوباره دکمه را بزن.';document.getElementById('again').style.display='inline-block'}
+function end(t){clearInterval(timer);if(s.dead===undefined)s.dead=true;document.getElementById('hint').textContent=t+' برای تلاش دوباره دکمه را بزن.';document.getElementById('again').style.display='inline-block'}
 function bg(col){x.fillStyle=col;x.fillRect(0,0,360,480)}
-function race(isBike){s={lane:1,obs:[],t:0};document.getElementById('hint').textContent=isBike?'موتور را با چپ و راست هدایت کن و از خودروها دوری کن.':'ماشین را با چپ و راست هدایت کن و از خودروها دوری کن.';timer=setInterval(()=>{s.t++;bg('#397b45');x.fillStyle='#252b35';x.beginPath();x.moveTo(92,0);x.lineTo(268,0);x.lineTo(355,480);x.lineTo(5,480);x.closePath();x.fill();x.strokeStyle='#f8fafc';x.lineWidth=5;x.setLineDash([34,27]);x.beginPath();x.moveTo(151,0);x.lineTo(125,480);x.moveTo(209,0);x.lineTo(235,480);x.stroke();x.setLineDash([]);x.strokeStyle='#facc15';x.lineWidth=4;x.beginPath();x.moveTo(95,0);x.lineTo(5,480);x.moveTo(265,0);x.lineTo(355,480);x.stroke();if(s.t%34===0)s.obs.push({l:Math.floor(Math.random()*3),y:-75});s.obs.forEach(o=>o.y+=6);s.obs=s.obs.filter(o=>o.y<520);s.obs.forEach(o=>{drawTrafficCar(78+o.l*88,o.y,0.55+o.y/900);if(o.y>365&&o.y<445&&o.l===s.lane)end('برخورد کردی!')});if(isBike)drawMotor(78+s.lane*88,385,1);else drawPlayerCar(78+s.lane*88,380,1);if(s.t%8===0)add()},45)}
-function drawPlayerCar(cx,cy,k){x.save();x.translate(cx,cy);x.scale(k,k);x.textAlign='center';x.textBaseline='middle';x.font='68px Arial';x.shadowColor='#0009';x.shadowBlur=9;x.fillText('🏎️',0,0);x.restore()}
-function drawTrafficCar(cx,cy,k){x.save();x.translate(cx,cy);x.scale(k,k);x.textAlign='center';x.textBaseline='middle';x.font='62px Arial';x.shadowColor='#0009';x.shadowBlur=8;x.fillText('🚙',0,0);x.restore()}
-function drawMotor(cx,cy,k){x.save();x.translate(cx,cy);x.scale(k,k);x.textAlign='center';x.textBaseline='middle';x.font='72px Arial';x.shadowColor='#0009';x.shadowBlur=9;x.fillText('🏍️',0,0);x.restore()}
+function makeVehicle(THREE,bike=false,color=0xff3030){
+ const g=new THREE.Group(),mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.18});
+ const body=mat(color),dark=mat(0x171b22),glass=mat(0x8bd8ef),metal=mat(0x9ca3af);
+ function box(w,h,d,m,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(0,y,z);g.add(o);return o}
+ function wheel(x,z,r){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,r*.48,12),dark);o.rotation.z=Math.PI/2;o.position.set(x,r,z);g.add(o);return o}
+ if(!bike){
+  box(1.05,.42,1.9,body,.52,0);box(.78,.38,.85,glass,.88,-.12);
+  for(const z of [-.62,.65])for(const x of [-.59,.59])wheel(x,z,.29);
+  box(.82,.09,.16,metal,.43,-.94);
+ }else{
+  wheel(0,-.72,.43);wheel(0,.68,.43);
+  const frame=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,1.35,8),metal);frame.rotation.x=Math.PI/2;frame.position.set(0,.66,0);g.add(frame);
+  box(.34,.3,.62,body,.95,-.05);box(.28,.22,.35,dark,1.18,-.22);
+  const rider= new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),mat(0x263b68));rider.position.set(0,1.42,-.05);g.add(rider);
+  const handle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.85,8),metal);handle.rotation.z=Math.PI/2;handle.position.set(0,1.1,-.48);g.add(handle);
+ }
+ g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
+ return g;
+}
+function race(isBike){
+ const THREE=window.THREE;
+ if(!THREE){document.getElementById('hint').textContent='برای نمایش سه‌بعدی اینترنت را روشن کن؛ نسخه سبک دوبعدی اجرا می‌شود.';raceFallback(isBike);return}
+ clearInterval(timer);c.style.display='none';const host=document.getElementById('view3d');host.style.display='block';host.innerHTML='';
+ const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(360,480,false);renderer.setClearColor(0x83c5df);host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x83c5df,28,75);
+ const camera=new THREE.PerspectiveCamera(58,360/480,.1,100);camera.position.set(0,7,10);camera.lookAt(0,0,-13);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x405060,2));
+ const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-4,10,5);scene.add(sun);
+ const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.9});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x347d43));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.position.z=-25;scene.add(ground);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(9,90),mat(0x303640));road.rotation.x=-Math.PI/2;road.position.y=0;road.position.z=-25;scene.add(road);
+ for(let z=8;z>-60;z-=7){for(const x0 of [-1.5,1.5]){const mark=new THREE.Mesh(new THREE.BoxGeometry(.09,.025,3),mat(0xf8fafc));mark.position.set(x0,.025,z);scene.add(mark)}}
+ const player=makeVehicle(THREE,isBike,isBike?0xff9f1c:0x12a8ff);player.position.set([-3,0,3][1],0,4);scene.add(player);
+ const obstacles=[];let frame=0,dead=false,last=0;
+ document.getElementById('hint').textContent='با دکمه‌های چپ و راست حرکت کن؛ ماشین‌ها و موتور سه‌بعدی هستند.';
+ s={lane:1,obs:[],t:0,renderer,raf:0,dead:false};
+ function spawn(){const bike=makeVehicle(THREE,Math.random()<.35,[0xff4141,0xffd43b,0x8b5cf6][Math.floor(Math.random()*3)]);bike.scale.setScalar(.78);bike.position.set((Math.floor(Math.random()*3)-1)*3,0,-43);scene.add(bike);obstacles.push(bike)}
+ function animate(now){
+  if(dead||document.getElementById('play').style.display==='none')return;
+  s.raf=requestAnimationFrame(animate);if(now-last<28)return;last=now;frame++;
+  player.position.x+=( (s.lane-1)*3-player.position.x)*.22;player.rotation.z=(player.position.x-((s.lane-1)*3))*.04;
+  if(frame%75===0)spawn();
+  for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.position.z+=.42;if(o.position.z>6){scene.remove(o);o.traverse(v=>{if(v.geometry)v.geometry.dispose()});obstacles.splice(i,1);add(1);continue}if(Math.abs(o.position.x-player.position.x)<1.15&&Math.abs(o.position.z-player.position.z)<1.7){dead=true;s.dead=true;end('برخورد کردی!');return}}
+  renderer.render(scene,camera);
+ }
+ s.raf=requestAnimationFrame(animate);
+}
+function raceFallback(isBike){s={lane:1,obs:[],t:0};document.getElementById('hint').textContent='نسخه سبک؛ با چپ و راست حرکت کن.';timer=setInterval(()=>{s.t++;bg('#397b45');x.fillStyle='#252b35';x.beginPath();x.moveTo(92,0);x.lineTo(268,0);x.lineTo(355,480);x.lineTo(5,480);x.closePath();x.fill();x.strokeStyle='#fff';x.lineWidth=5;x.setLineDash([34,27]);x.beginPath();x.moveTo(151,0);x.lineTo(125,480);x.moveTo(209,0);x.lineTo(235,480);x.stroke();x.setLineDash([]);if(s.t%42===0)s.obs.push({l:Math.floor(Math.random()*3),y:-75});s.obs.forEach(o=>o.y+=5);s.obs=s.obs.filter(o=>o.y<520);s.obs.forEach(o=>{drawTrafficCar(78+o.l*88,o.y,.65);if(o.y>365&&o.y<445&&o.l===s.lane)end('برخورد کردی!')});if(isBike)drawMotor(78+s.lane*88,385,1);else drawPlayerCar(78+s.lane*88,380,1);if(s.t%12===0)add()},55)}
 function snake(){s={a:[{x:8,y:8},{x:7,y:8}],d:{x:1,y:0},f:{x:13,y:10}};document.getElementById('hint').textContent='با دکمه‌ها حرکت کن؛ در گوشی از چپ و راست استفاده کن.';timer=setInterval(()=>{let h={x:s.a[0].x+s.d.x,y:s.a[0].y+s.d.y};if(h.x<0||h.x>17||h.y<0||h.y>23||s.a.some(p=>p.x===h.x&&p.y===h.y)){end('بازی تمام شد!');return}s.a.unshift(h);if(h.x===s.f.x&&h.y===s.f.y){add(10);s.f={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*24)}}else s.a.pop();bg('#102b25');s.a.forEach(p=>{x.fillStyle='#4ade80';x.fillRect(p.x*20,p.y*20,18,18)});x.fillStyle='#fb7185';x.fillRect(s.f.x*20,s.f.y*20,18,18)},150)}
 function pong(){s={p:140,bx:180,by:220,vx:3,vy:4};document.getElementById('hint').textContent='راکت را با دکمه‌های چپ و راست جابه‌جا کن.';timer=setInterval(()=>{bg('#10213b');s.bx+=s.vx;s.by+=s.vy;if(s.bx<8||s.bx>352)s.vx*=-1;if(s.by<8)s.vy*=-1;if(s.by>430&&s.bx>s.p-8&&s.bx<s.p+90){s.vy=-Math.abs(s.vy);add()}if(s.by>490){end('توپ افتاد!');return}x.fillStyle='#facc15';x.beginPath();x.arc(s.bx,s.by,8,0,7);x.fill();x.fillStyle='#38bdf8';x.fillRect(s.p,445,82,12)},25)}
 function memory(){let a=['🍎','🚗','🐱','⭐','⚽','🌈','🍎','🚗','🐱','⭐','⚽','🌈'].sort(()=>Math.random()-.5);s={a,open:[],done:[]};document.getElementById('hint').textContent='دو کارت را انتخاب کن و جفت‌ها را پیدا کن.';drawMem()}
