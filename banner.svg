@@ -10,7 +10,7 @@
 <g opacity=".65" fill="#172c55"><path d="M0 300V185h65v115m18 0V125h54v175m25 0V210h70v90m40 0V155h65v145m55 0V90h78v210m28 0V190h75v110m25 0V120h62v180m28 0V180h75v120m30 0V90h70v210m30 0V165h85v135m30 0V120h58v180m35 0V190h80v110"/></g>
 <path d="M0 390 Q300 330 590 390T1200 360V560H0" fill="#080d20"/>
 <path d="M0 450L1200 340" stroke="#1b9cff" stroke-width="5" opacity=".7"/><path d="M0 470L1200 360" stroke="#f22c62" stroke-width="4" opacity=".8"/>
-<g transform="translate(0 10)">
+<g transform="translate(108 35) scale(.82)">
  <ellipse cx="600" cy="440" rx="440" ry="38" fill="#ff174d" opacity=".42" filter="url(#glow)"/>
  <path d="M180 394 Q220 340 350 325 L470 250 Q510 220 650 220 L790 252 Q865 267 935 325 L1010 355 Q1040 375 1040 410 L1000 432H205Z" fill="url(#body)" stroke="#b7eaff" stroke-width="5"/>
  <path d="M390 319L500 245Q535 230 650 232L765 260L835 321Z" fill="url(#glass)" stroke="#d9f7ff" stroke-width="5"/>
