@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050b24"/><stop offset=".52" stop-color="#102c62"/><stop offset="1" stop-color="#250b37"/></linearGradient>
+ <linearGradient id="body" x2=".2" y2="1"><stop stop-color="#f8fbff"/><stop offset=".2" stop-color="#39485f"/><stop offset=".58" stop-color="#080e1b"/><stop offset="1" stop-color="#101c37"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff647d"/><stop offset="1" stop-color="#8d071f"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#76e8ff"/><stop offset="1" stop-color="#102a55"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1200" height="560" fill="url(#bg)"/>
+<g opacity=".65" fill="#172c55"><path d="M0 300V185h65v115m18 0V125h54v175m25 0V210h70v90m40 0V155h65v145m55 0V90h78v210m28 0V190h75v110m25 0V120h62v180m28 0V180h75v120m30 0V90h70v210m30 0V165h85v135m30 0V120h58v180m35 0V190h80v110"/></g>
+<path d="M0 390 Q300 330 590 390T1200 360V560H0" fill="#080d20"/>
+<path d="M0 450L1200 340" stroke="#1b9cff" stroke-width="5" opacity=".7"/><path d="M0 470L1200 360" stroke="#f22c62" stroke-width="4" opacity=".8"/>
+<g transform="translate(0 10)">
+ <ellipse cx="600" cy="440" rx="440" ry="38" fill="#ff174d" opacity=".42" filter="url(#glow)"/>
+ <path d="M180 394 Q220 340 350 325 L470 250 Q510 220 650 220 L790 252 Q865 267 935 325 L1010 355 Q1040 375 1040 410 L1000 432H205Z" fill="url(#body)" stroke="#b7eaff" stroke-width="5"/>
+ <path d="M390 319L500 245Q535 230 650 232L765 260L835 321Z" fill="url(#glass)" stroke="#d9f7ff" stroke-width="5"/>
+ <path d="M614 236L604 319" stroke="#d9f7ff" stroke-width="5" opacity=".8"/>
+ <path d="M230 370L365 345L430 358L385 379H230Z" fill="url(#red)"/>
+ <path d="M865 350L985 375L1000 394L870 387Z" fill="#ff204e"/>
+ <path d="M215 400H1000" stroke="#fb315f" stroke-width="9"/>
+ <path d="M300 419H420M760 419H900" stroke="#32d8ff" stroke-width="8" stroke-linecap="round"/>
+ <path d="M455 382L510 365H720L780 382L755 400H475Z" fill="#080b13" stroke="#586b8c" stroke-width="4"/>
+ <g fill="#050914" stroke="#a8d7f0" stroke-width="8"><circle cx="385" cy="408" r="63"/><circle cx="855" cy="408" r="63"/></g>
+ <g fill="#182943" stroke="#e8faff" stroke-width="5"><circle cx="385" cy="408" r="35"/><circle cx="855" cy="408" r="35"/></g>
+ <g stroke="#ff3d68" stroke-width="7"><path d="M385 377V439M354 408H416M855 377V439M824 408H886"/></g>
+ <path d="M185 393L270 384M950 390L1030 397" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g transform="translate(900 45) scale(.5)">
+ <circle cx="100" cy="100" r="92" fill="#071328" stroke="#4edfff" stroke-width="9"/>
+ <path d="M22 124L48 88L92 72L140 79L178 110L184 133L163 148H39Z" fill="#dbe9f5" stroke="#ff3b64" stroke-width="6"/>
+ <path d="M70 89L96 69L132 75L153 94Z" fill="#1b4e7a"/>
+ <circle cx="62" cy="143" r="20" fill="#101a2b" stroke="#fff" stroke-width="6"/><circle cx="151" cy="143" r="20" fill="#101a2b" stroke="#fff" stroke-width="6"/>
+</g>
+<text x="600" y="95" text-anchor="middle" fill="#fff" font-family="Tahoma,Arial" font-size="54" font-weight="bold">ابرماشین</text>
+<text x="600" y="145" text-anchor="middle" fill="#70eaff" font-family="Arial" font-size="22" letter-spacing="8">ULTIMATE RACING</text>
+</svg>
